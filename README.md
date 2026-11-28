@@ -10,19 +10,11 @@ Written for the Computer Architecture and Assembly Language (CAAL) course, Found
 2. Choose New and paste the contents of `calculator.asm`.
 3. Click Emulate, then Run.
 
-## Sample output
-
-[Aun: paste the real output from your emu8086 run here, or delete this section.]
-
 ## Notes
 
 - Input is one digit (0-9) at a time.
 - Results are printed with up to two digits.
 - Divide by zero prints an error message.
-
-## What I found hardest
-
-[Aun: 2-3 lines in your own words.]
 
 ## Author
 
