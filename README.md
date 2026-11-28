@@ -1,65 +1,29 @@
-# CAAL Mini Calculator (x86 Assembly)
+# CAAL Mini Calculator
 
-A menu-based mini calculator and digit-to-binary converter written in 8086 assembly. Built as a semester 2 project for **Computer Architecture and Assembly Language (CAAL)**.
+A small calculator in 8086 assembly. It adds, subtracts, multiplies and divides two single digits, and converts one digit to 8-bit binary.
 
-## Features
+Written for the Computer Architecture and Assembly Language (CAAL) course, Foundation University Islamabad.
 
-1. Add two digits
-2. Subtract two digits (shows a minus sign if the result is negative)
-3. Multiply two digits
-4. Divide two digits (shows quotient and remainder, handles divide by zero)
-5. Convert a digit (0-9) to 8-bit binary
-6. Exit
+## Run it
 
-The menu repeats until you choose Exit. Inputs are single digits (0-9).
+1. Open emu8086.
+2. Choose New and paste the contents of `calculator.asm`.
+3. Click Emulate, then Run.
 
-## Sample Run
+## Sample output
 
-```
---- MINI CALCULATOR ---
-1. Add
-2. Subtract
-3. Multiply
-4. Divide
-5. Digit to Binary
-6. Exit
-Choice: 4
-Enter digit 1: 9
-Enter digit 2: 4
-Result: 02
-Remainder: 01
-```
+[Aun: paste the real output from your emu8086 run here, or delete this section.]
 
-## How to Run
+## Notes
 
-1. Install and open **emu8086**.
-2. Choose **New** and paste the contents of `calculator.asm`.
-3. Click **Emulate**, then **Run**.
+- Input is one digit (0-9) at a time.
+- Results are printed with up to two digits.
+- Divide by zero prints an error message.
 
-## CAAL Topics Covered
+## What I found hardest
 
-| Topic | Where it appears |
-|---|---|
-| Registers and data formats | AX, BL, BH, CX, DX hold numbers and results |
-| Arithmetic operations | `add`, `sub`, `mul`, `div` |
-| Control flow | `cmp`, `je`, `jl`, `jg`, `jae`, `jmp`, `loop` |
-| Procedures and the stack | `call`, `ret`, `push`, `pop` |
-| Input and output | `int 21h` (read a character, print a string or character) |
-| Bitwise operations | `shl` and the carry flag for binary conversion |
-
-## Program Structure
-
-- `main` shows the menu and routes the choice.
-- `get_digit` prints a prompt and reads one digit.
-- `calc` handles options 1 to 4.
-- `print_num` prints a number of up to two digits.
-- `to_binary` prints a digit as 8 bits.
-
-## Limitations
-
-- Only single-digit input (0-9).
-- Results are printed as up to two decimal digits.
+[Aun: 2-3 lines in your own words.]
 
 ## Author
 
-Aun Haider Niazi - BS Information Engineering Technology, Foundation University Islamabad
+Aun Haider Niazi, BS Information Engineering Technology, Foundation University Islamabad (FUSST)
