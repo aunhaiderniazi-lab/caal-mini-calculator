@@ -90,13 +90,13 @@ calc proc
     je div_zero
     mov ah, 0
     div bl
-    mov bh, ah
+    mov b, ah         ; remainder in memory; print_num uses BX
     mov ah, 0
     call print_num
     lea dx, msgq
     mov ah, 9
     int 21h
-    mov al, bh
+    mov al, b
     mov ah, 0
     call print_num
     ret
