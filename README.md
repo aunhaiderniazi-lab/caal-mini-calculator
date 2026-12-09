@@ -65,6 +65,29 @@ Choice `4`, digit `9`, digit `4`, then choice `6` to exit in a scripted/redirect
 - `choice`, `a`, `b`, and `promptPtr` are program data.
 - `.model small`, `.stack 100h`, `.data`, `.code`, DOS interrupts `int 21h`, exit `int 21h AH=4Ch`; run in emu8086, not as a native Windows console `.com`/`.exe`.
 
+## What changed in this patch
+
+**Bug:** division quotient printed correctly, but `Remainder:` always printed `0`.
+
+**Root cause:** `calc` saved `DIV` remainder in `BH`, then called `print_num`; `print_num` uses `BX` (`mov bx, 10`, `div bx`) and destroys `BH`. 
+
+**Fix in `calculator.asm`:**
+
+```diff
+     div bl
+-    mov bh, ah
++    mov b, ah
+     mov ah, 0
+     call print_num
+...
+-    mov al, bh
++    mov al, b
+     mov ah, 0
+     call print_num
+```
+
+Remainder is saved in memory `b` instead of `BH`; `b` (original second digit) is no longer needed after `div bl`. `9 / 4` prints `Result: 2`, `Remainder: 1`.
+
 ## Verification
 
 Patched full regression passed:
