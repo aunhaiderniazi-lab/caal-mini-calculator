@@ -69,7 +69,7 @@ Choice `4`, digit `9`, digit `4`, then choice `6` to exit in a scripted/redirect
 
 **Bug:** division quotient printed correctly, but `Remainder:` always printed `0`.
 
-**Root cause:** `calc` saved `DIV` remainder in `BH`, then called `print_num`; `print_num` uses `BX` (`mov bx, 10`, `div bx`) and destroys `BH`. 
+**Root cause:** `calc` saved `DIV` remainder in `BH`, then called `print_num`; `print_num` uses `BX` (`mov bx, 10`, `div bx`) and destroys `BH`.
 
 **Fix in `calculator.asm`:**
 
