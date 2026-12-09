@@ -21,16 +21,28 @@ Written for the Computer Architecture and Assembly Language (CAAL) course, Found
 - **Divide by zero** prints `Error: divide by zero`
 - Results are printed in decimal; `print_num` prints unsigned `AX` (`0`..`65535`), subtraction adds a leading `-` when needed
 
-## Run it in emu8086
+## Build and run in emu8086
 
 1. Install **emu8086**.
 2. Clone or download this repository.
 3. Open `calculator.asm`.
    - In emu8086, choose **New** and paste the file contents, or open `calculator.asm` directly.
-4. Press **F5** / choose **Compile & Emulate**.
-5. In the emulator, press **F9** / click **Run**, or test options `1`..`5`, then choose **6. Exit**.
+4. **Build:** press **F5** / choose **Compile & Emulate**.
+5. **Run:** in the emulator, press **F9** / click **Run**, or test options `1`..`5`, then choose **6. Exit**.
 
 ### Launch from PowerShell / cmd (Windows)
+
+**Open emulator only (no source preloaded):**
+
+```powershell
+& "D:\emu8086\Emu8086.exe"
+```
+
+```bat
+"D:\emu8086\Emu8086.exe"
+```
+
+**Open emulator + patched source (PowerShell):**
 
 ```powershell
 git clone https://github.com/aunhaiderniazi-lab/caal-mini-calculator.git
@@ -42,7 +54,15 @@ $Source  = (Resolve-Path ".\calculator.asm").Path
 & $Emu8086 $Source
 ```
 
-**If already cloned:**
+**Open emulator + patched source (cmd):**
+
+```bat
+git clone https://github.com/aunhaiderniazi-lab/caal-mini-calculator.git
+cd caal-mini-calculator
+"D:\emu8086\Emu8086.exe" "%CD%\calculator.asm"
+```
+
+**If already cloned (PowerShell):**
 
 ```powershell
 Set-Location .\caal-mini-calculator
@@ -51,12 +71,6 @@ git pull
 ```
 
 After Emu8086 opens the source, press **F5**, then **F9** in the emulator.
-
-```bat
-git clone https://github.com/aunhaiderniazi-lab/caal-mini-calculator.git
-cd caal-mini-calculator
-"D:\emu8086\Emu8086.exe" ".\calculator.asm"
-```
 
 ### Sample session: `9 / 4`
 
