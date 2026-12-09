@@ -34,11 +34,23 @@ Written for the Computer Architecture and Assembly Language (CAAL) course, Found
 
 ```powershell
 git clone https://github.com/aunhaiderniazi-lab/caal-mini-calculator.git
-cd caal-mini-calculator
-& "D:\emu8086\Emu8086.exe" ".\calculator.asm"
+Set-Location .\caal-mini-calculator
+
+$Emu8086 = "D:\emu8086\Emu8086.exe"   # adjust if emu8086 is installed elsewhere
+$Source  = (Resolve-Path ".\calculator.asm").Path
+
+& $Emu8086 $Source
 ```
 
-Adjust `D:\emu8086\Emu8086.exe` if emu8086 is installed elsewhere. After Emu8086 opens the source, press **F5**, then **F9** in the emulator.
+**If already cloned:**
+
+```powershell
+Set-Location .\caal-mini-calculator
+git pull
+& "D:\emu8086\Emu8086.exe" (Resolve-Path ".\calculator.asm").Path
+```
+
+After Emu8086 opens the source, press **F5**, then **F9** in the emulator.
 
 ```bat
 git clone https://github.com/aunhaiderniazi-lab/caal-mini-calculator.git
