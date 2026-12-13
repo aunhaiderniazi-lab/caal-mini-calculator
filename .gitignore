@@ -1,0 +1,12 @@
+# emu8086 build output
+*.exe
+*.com
+*.obj
+*.lst
+*.map
+*.bin
+*.o
+
+# editor / OS
+.DS_Store
+Thumbs.db

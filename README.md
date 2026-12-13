@@ -131,3 +131,7 @@ Repo scratch verification used temporary NASM + DOSBox conversion; original repo
 ## Author
 
 Aun Haider Niazi, BS Information Engineering Technology, Foundation University Islamabad (FUSST)
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
