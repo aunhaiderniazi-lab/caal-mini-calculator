@@ -4,6 +4,8 @@ A menu-based calculator written in **8086 assembly** for emu8086. It adds, subtr
 
 Written for the Computer Architecture and Assembly Language (CAAL) course, Foundation University Islamabad.
 
+![Mini calculator running in an 8086 emulator](docs/screenshot.png)
+
 ## Features
 
 - **1. Add** - add two digits
